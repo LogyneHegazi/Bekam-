@@ -1,53 +1,71 @@
-// F7 Tipping Calculator
-// Written by Sama Hashish (19009882)
+const services = [
+  { name: "Restaurant", type: "percent", low: 10, high: 15, text: "10–15% of the bill" },
+  { name: "Taxi", type: "percent", low: 5, high: 10, text: "5–10% of the fare" },
+  { name: "Tour guide", type: "fixed", low: 100, high: 200, text: "EGP 100–200 for the day" },
+  { name: "Hotel cleaner", type: "fixed", low: 20, high: 50, text: "EGP 20–50 per day" }
+];
 
+const serviceDropdown = document.getElementById("service");
 
-const service = document.getElementById("service");
-const bill = document.getElementById("bill");
-const people = document.getElementById("people");
-const calculateBtn = document.getElementById("calculateBtn");
-const result = document.getElementById("result");
-const tipNote = document.getElementById("tip-note");
+for (let i = 0; i < services.length; i++) {
+  serviceDropdown.innerHTML += "<option value='" + i + "'>" + services[i].name + "</option>";
+}
 
-calculateBtn.addEventListener("click", function () {
-  const billAmount = Number(bill.value);
-  const numberOfPeople = Number(people.value);
-  const selectedService = service.value;
+const guide = document.getElementById("guide");
 
-  if (billAmount <= 0 || numberOfPeople <= 0) {
-    result.innerHTML = "<p class='error-text'>Please enter a valid bill and number of people.</p>";
+services.forEach(s => {
+  guide.innerHTML += "<p><strong>" + s.name + ":</strong> " + s.text + "</p>";
+});
+
+function showUsualTip() {
+  const service = services[serviceDropdown.value];
+  document.getElementById("usual-tip").textContent = "Usual tip: " + service.text;
+  document.getElementById("result").className = "result success hidden";
+}
+
+function calculate() {
+  const service = services[serviceDropdown.value];
+  const bill = Number(document.getElementById("bill").value);
+  const people = Number(document.getElementById("people").value);
+
+  const errorText = document.getElementById("error");
+  const resultBox = document.getElementById("result");
+
+  if (bill <= 0) {
+    errorText.textContent = "Enter a bill above 0";
+    errorText.className = "error-text";
+    resultBox.className = "result success hidden";
     return;
   }
 
-  let tip = 0;
-
-  if (selectedService === "restaurant") {
-    tip = billAmount * 0.125;
-    tipNote.textContent = "Usual tip for restaurants: 10–15% of the bill";
-  } 
-  else if (selectedService === "tour-guide") {
-    tip = 150 * numberOfPeople;
-    tipNote.textContent = "Usual tip for tour guides: EGP 100–200 per person";
-  } 
-  else if (selectedService === "hotel-cleaner") {
-    tip = 35 * numberOfPeople;
-    tipNote.textContent = "Usual tip for hotel cleaners: EGP 20–50 per person";
-  } 
-  else if (selectedService === "taxi") {
-    tip = Math.ceil(billAmount / 5) * 5 - billAmount;
-    tipNote.textContent = "For taxis, rounding up the fare is common";
+  if (people < 1 || people > 20) {
+    errorText.textContent = "Enter between 1 and 20 people";
+    errorText.className = "error-text";
+    resultBox.className = "result success hidden";
+    return;
   }
 
-  if (selectedService !=="taxi") {
-    tip = Math.round(tip / 5 ) * 5;
+  errorText.className = "error-text hidden";
+
+  let tipLow = service.low;
+  let tipHigh = service.high;
+
+  if (service.type === "percent") {
+    tipLow = Math.round(bill * service.low / 100);
+    tipHigh = Math.round(bill * service.high / 100);
   }
 
-  const total = billAmount + tip;
-  const perPerson = total / numberOfPeople;
+  const totalLow = bill + tipLow;
+  const totalHigh = bill + tipHigh;
 
-  result.innerHTML = `
-    <p>Suggested tip: <strong>EGP ${tip.toFixed(0)}</strong></p>
-    <p>Bill + tip: <strong>EGP ${total.toFixed(0)}</strong></p>
-    <p>Each person pays: <strong>EGP ${perPerson.toFixed(0)}</strong></p>
-  `;
-});
+  const shareLow = Math.round(totalLow / people / 5) * 5;
+  const shareHigh = Math.round(totalHigh / people / 5) * 5;
+
+  document.getElementById("tip-text").textContent = "EGP " + tipLow + " – " + tipHigh;
+  document.getElementById("total-text").textContent = "EGP " + totalLow + " – " + totalHigh;
+  document.getElementById("share-text").textContent = "EGP " + shareLow + " – " + shareHigh;
+
+  resultBox.className = "result success";
+}
+
+showUsualTip();
