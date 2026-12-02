@@ -258,3 +258,6 @@ input.invalid { border-color: var(--error); }
    PAGE SPECIFIC STYLES
    Add yours below under your own name and feature.
    ========================================================= */
+   .list { display: flex; flex-direction: column; gap: 12px; }
+   .list .card { gap: 4px; }
+   .price-range { font-weight: 600; color: var(--primary); }

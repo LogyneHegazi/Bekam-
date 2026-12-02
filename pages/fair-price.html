@@ -25,17 +25,43 @@
       <p class="muted">Check if the price you were quoted is fair before you pay.</p>
     </div>
 
-    <!-- =====================================================
-         F1 Fair Price Checker. Built by Logyne Hegazi (17005452)
-         Build your feature here, following your Figma screens
-         and your acceptance criteria from PD1.
-         Use the shared classes from css/style.css:
-         card, btn, pills, pill-btn, result, note, error-text, row ...
-         ===================================================== -->
-    <section class="card">
-      <p class="card-title">Coming soon</p>
-      <p class="muted">Logyne Hegazi is building this page.</p>
-    </section>
+        <!-- Use case 1 -->
+        <section class="card">
+          <div>
+            <label for="item">What are you paying for?</label>
+            <select id="item" onchange="showRange()"></select>
+          </div>
+    
+          <p class="note info" id="range">Fair range: EGP 150 – 200</p>
+    
+          <div>
+            <label for="price">Price you were quoted (EGP)</label>
+            <input type="number" id="price" placeholder="e.g. 180">
+          </div>
+    
+          <button class="btn full" onclick="checkPrice()">Check price</button>
+    
+          <p class="error-text hidden" id="error">Please enter a price above 0</p>
+    
+          <div class="result hidden" id="result">
+            <h3 id="result-title"></h3>
+            <p id="result-text"></p>
+          </div>
+        </section>
+    
+        <!-- Use case 2 -->
+        <h2 class="section-title">Browse fair prices</h2>
+    
+        <div class="pills">
+          <button class="pill-btn active" id="pill-Taxis" onclick="showCategory('Taxis')">Taxis</button>
+          <button class="pill-btn" id="pill-Souvenirs" onclick="showCategory('Souvenirs')">Souvenirs</button>
+          <button class="pill-btn" id="pill-Food" onclick="showCategory('Food')">Food</button>
+          <button class="pill-btn" id="pill-Tours" onclick="showCategory('Tours')">Tours</button>
+        </div>
+    
+        <input type="text" id="search" placeholder="Search items..." oninput="showItems()">
+    
+        <div class="list" id="list"></div>
 
     <p class="owner-tag">Designed and built by Logyne Hegazi &middot; 17005452</p>
   </main>
