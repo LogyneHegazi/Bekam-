@@ -42,7 +42,7 @@
          <option value="taxi">Taxi</option>
       </select>
 
-      <div class="note"  id="tio-note">
+      <div class="note"  id="tip-note">
         Usual tip for restaurants: 10-15%  of the bill
       </div>
 
@@ -54,6 +54,38 @@
             id="bill"
             placeholder="e.g. 1,200"
             min="0"
+          >
+        </div>
+
+        <div>
+          <label for ="people">People</label>
+          <input
+            type="number"
+            id="people"
+            value="1"
+            min="1"
+            max="20"
+          >
+          </div>
+        </div>
+      
+      <button class="btn" id="calculateBtn"
+    type="button">
+        Calculate Tip
+      </button>
+
+    <div class="result" id="result">
+  <p>Suggested tip: <strong>-</strong></p>
+  <p>Bill + tip: <strong>-</strong></p>
+  <p>Each person pays: <strong>-</strong></p>
+</div>
+
+<div class="note">
+  Rounded to the nearest EGP 5.
+</div>
+  </section>
+                                    
+        
         
 
     <p class="owner-tag">Designed and built by Sama Hashish &middot; 19009882</p>
