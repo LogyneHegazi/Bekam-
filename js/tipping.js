@@ -38,7 +38,9 @@ calculateBtn.addEventListener("click", function () {
     tipNote.textContent = "For taxis, rounding up the fare is common";
   }
 
-  tip = Math.round(tip / 5) * 5;
+  if (selectedService !=="taxi") {
+    tip = Math.round(tip / 5 ) * 5;
+  }
 
   const total = billAmount + tip;
   const perPerson = total / numberOfPeople;
