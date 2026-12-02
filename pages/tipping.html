@@ -33,9 +33,28 @@
          card, btn, pills, pill-btn, result, note, error-text, row ...
          ===================================================== -->
     <section class="card">
-      <p class="card-title">Coming soon</p>
-      <p class="muted">Sama Hashish is building this page.</p>
-    </section>
+      <label for="service">Service</label>
+      
+      <select id="service">
+        <option value="restaurant">Restaurant</option>
+        <option value="tour-guide">Tour Guide</option>
+        <option value="hotel-cleaner">Hotel Cleaner</option>
+         <option value="taxi">Taxi</option>
+      </select>
+
+      <div class="note"  id="tio-note">
+        Usual tip for restaurants: 10-15%  of the bill
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="bill">Bill (EGP)</label>
+          <input
+            type="number"
+            id="bill"
+            placeholder="e.g. 1,200"
+            min="0"
+        
 
     <p class="owner-tag">Designed and built by Sama Hashish &middot; 19009882</p>
   </main>
