@@ -32,10 +32,52 @@
          Use the shared classes from css/style.css:
          card, btn, pills, pill-btn, result, note, error-text, row ...
          ===================================================== -->
-    <section class="card">
-      <p class="card-title">Coming soon</p>
-      <p class="muted">Omar Mawas is building this page.</p>
-    </section>
+<section class="card">
+  <p class="card-title">Scam Alerts</p>
+
+  <label>City</label>
+  <select id="citySelect" class="pill-btn">
+    <option>Cairo</option>
+    <option>Luxor</option>
+    <option>Aswan</option>
+  </select>
+
+  <div id="alertsContainer"></div>
+</section>
+
+<section class="card">
+  <p class="card-title">Report a Scam</p>
+
+  <label>City</label>
+  <select id="reportCity" class="pill-btn">
+    <option value="">Select City</option>
+    <option>Cairo</option>
+    <option>Luxor</option>
+    <option>Aswan</option>
+  </select>
+
+  <label>Scam Type</label>
+  <select id="scamType" class="pill-btn">
+    <option value="">Select Scam Type</option>
+    <option>Taxi Meter Scam</option>
+    <option>Fake Tour Guide</option>
+    <option>Souvenir Price Inflation</option>
+  </select>
+
+  <label>Description</label>
+  <textarea
+    id="description"
+    rows="4"
+    placeholder="Describe what happened..."
+  ></textarea>
+
+  <p id="errorMessage" class="error-text"></p>
+  <p id="successMessage" class="note"></p>
+
+  <button id="submitReport" class="btn">
+    Submit Report
+  </button>
+</section>
 
     <p class="owner-tag">Designed and built by Omar Mawas &middot; 19008492</p>
   </main>
