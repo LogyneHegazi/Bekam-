@@ -22,19 +22,53 @@
     <div class="intro">
       <p class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Currency Converter</p>
       <h1 class="page-title">Currency Converter</h1>
-      <p class="muted">See what you’re really paying, in your own money.</p>
+      <p class="muted">See what you&rsquo;re really paying, in your own money.</p>
     </div>
 
     <!-- =====================================================
          F2 Currency Converter. Built by Essam Mostafa (13004743)
-         Build your feature here, following your Figma screens
-         and your acceptance criteria from PD1.
-         Use the shared classes from css/style.css:
-         card, btn, pills, pill-btn, result, note, error-text, row ...
          ===================================================== -->
+
+    <!-- Use case 1: convert an amount with the live rate -->
     <section class="card">
-      <p class="card-title">Coming soon</p>
-      <p class="muted">Essam Mostafa is building this page.</p>
+      <div>
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" placeholder="e.g. 500" inputmode="decimal" min="0" step="any">
+      </div>
+
+      <div class="conv-row">
+        <div>
+          <label for="from">From</label>
+          <select id="from" onchange="updateQuick()"></select>
+        </div>
+        <button class="swap-btn" type="button" onclick="swapCurrencies()" aria-label="Swap currencies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+        </button>
+        <div>
+          <label for="to">To</label>
+          <select id="to" onchange="updateQuick()"></select>
+        </div>
+      </div>
+
+      <button class="btn full" onclick="convert()">Convert</button>
+
+      <p class="error-text hidden" id="error">Please enter an amount above 0</p>
+
+      <div class="result hidden" id="result">
+        <div class="result-head">
+          <span class="caption">You pay</span>
+          <span class="live-badge">Live rate</span>
+        </div>
+        <h3 id="result-line"></h3>
+        <p class="caption" id="rate-line"></p>
+      </div>
+    </section>
+
+    <!-- Use case 2: quick amounts, same direction -->
+    <h2 class="section-title">Quick amounts</h2>
+
+    <section class="card quick-card">
+      <div id="quick-list"></div>
     </section>
 
     <p class="owner-tag">Designed and built by Essam Mostafa &middot; 13004743</p>
