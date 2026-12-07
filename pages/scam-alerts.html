@@ -6,90 +6,271 @@
   <title>Scam Alerts | Bekam?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
-  <!-- Shared header: same on every page, only the title changes -->
   <header class="header">
-    <button class="icon-btn" onclick="history.back()" aria-label="Go back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="icon-btn" onclick="history.back()" aria-label="Go back"><svg width="22"
+      height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6
+      6-6"/></svg></button>
     <span class="header-title">Scam Alerts</span>
-    <a class="icon-btn" href="../pages/more.html" aria-label="All tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></a>
+    <a class="icon-btn" href="../pages/more.html" aria-label="All tools"><svg width="22"
+      height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4
+      6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></a>
   </header>
-
   <main class="container">
     <div class="intro">
       <p class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Scam Alerts</p>
       <h1 class="page-title">Scam Alerts &amp; Report</h1>
       <p class="muted">Know the common tricks before they happen to you.</p>
     </div>
-
-
-<section class="card">
-  <p class="card-title">Scam Alerts</p>
-
-  <label>City</label>
-  <select id="citySelect" onchange="changeCity()">
-    <option>Cairo</option>
-    <option>Luxor</option>
-    <option>Aswan</option>
-  </select>
-
-  <div id="alertsContainer"></div>
-</section>
-
-<section class="card">
-  <p class="card-title">Report a Scam</p>
-
-  <label>City</label>
-  <select id="reportCity">
-    <option value="">Select City</option>
-    <option>Cairo</option>
-    <option>Luxor</option>
-    <option>Aswan</option>
-  </select>
-
-  <p id="cityError" class="error-text hidden"></p>
-
-  <label>Scam Type</label>
-  <select id="scamType">
-    <option value="">Select Scam Type</option>
-    <option>Taxi Meter Scam</option>
-    <option>Fake Tour Guide</option>
-    <option>Souvenir Price Inflation</option>
-  </select>
-
-  <p id="typeError" class="error-text hidden"></p>
-
-  <label>Description</label>
-  <textarea
-    id="description"
-    rows="4"
-    placeholder="Describe what happened..."
-  ></textarea>
-
-<p id="descriptionError" class="error-text hidden"></p>
-
-  <p id="successMessage" class="result success hidden"></p>
-
-  <button id="submitReport" class="btn full" onclick="submitReport()">
-    Submit Report
-  </button>
-</section>
-
+    <!-- Use case 1 -->
+    <div>
+      <label for="city">Your city</label>
+      <select id="city">
+        <option>Cairo</option>
+        <option>Luxor</option>
+        <option>Aswan</option>
+      </select>
+    </div>
+    <h2 class="section-title" id="scams-title">Common scams in Cairo</h2>
+    <div class="list">
+      <div class="card scam-card Cairo">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Taxi meter is “broken”</p>
+        </div>
+        <p class="muted">The driver says the meter
+          doesn't work and asks for a high price at the end.</p>
+        <p><strong>How to avoid:</strong> Agree the price before you get in, or use a ride
+          app.</p>
+        <p class="more-text hidden">This often happens at airports, train stations and
+          outside big sites. Some drivers also take a longer route to raise the fare.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Cairo">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">“It's closed today”</p>
+        </div>
+        <p class="muted">A friendly stranger says the site is closed and takes you to a shop
+          instead.</p>
+        <p><strong>How to avoid:</strong> Check the opening hours yourself and walk to the
+          official entrance.</p>
+        <p class="more-text hidden">The person may say there is a holiday or prayer time.
+          The shop pays them a commission for bringing you.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Cairo">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Souvenir price inflation</p>
+        </div>
+        <p class="muted">Vendors ask tourists for many times the normal price.</p>
+        <p><strong>How to avoid:</strong> Compare prices in a few shops and start by
+          offering a third.</p>
+        <p class="more-text hidden">Prices near the Pyramids and big temples are the
+          highest. Khan el Khalili and local shops are usually cheaper.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Luxor" style="display: none;">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Fake tour guide</p>
+        </div>
+        <p class="muted">Unofficial guides approach you at temples and ask for high fees
+          after the tour.</p>
+        <p><strong>How to avoid:</strong> Book through a trusted company and ask to see an
+          official guide card.</p>
+        <p class="more-text hidden">They often start explaining the temple without asking,
+          then ask for a big tip at the end.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Luxor" style="display: none;">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Horse carriage overcharge</p>
+        </div>
+        <p class="muted">The driver agrees a price, then asks for much more at the end.</p>
+        <p><strong>How to avoid:</strong> Agree the full route and price before you start,
+          and pay at the end.</p>
+        <p class="more-text hidden">Some drivers also stop at shops on the way to get a
+          commission. Ask for a direct route if you don't want to shop.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Luxor" style="display: none;">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Free gift trap</p>
+        </div>
+        <p class="muted">Someone gives you a “free” scarf or statue, then asks for
+          money.</p>
+        <p><strong>How to avoid:</strong> Politely say “la, shukran” (no, thank you) and
+          don't take it.</p>
+        <p class="more-text hidden">Once you are holding the item, they say it is not free
+          anymore and ask you to pay or follow them to their shop.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Aswan" style="display: none;">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Tour boat hidden charges</p>
+        </div>
+        <p class="muted">Operators quote a low price, then add extra charges during the
+          trip.</p>
+        <p><strong>How to avoid:</strong> Ask for the full cost in writing before you
+          agree.</p>
+        <p class="more-text hidden">Extra charges can be for fuel, a guide, entrance to an
+          island or a “tip for the captain”.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Aswan" style="display: none;">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Felucca price per person</p>
+        </div>
+        <p class="muted">The captain agrees a price, then says it was per person, not per
+          boat.</p>
+        <p><strong>How to avoid:</strong> Say clearly “for the whole boat” when you agree
+          the price.</p>
+        <p class="more-text hidden">This can double or triple the price for a group. Write
+          the price down or show it on your phone.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+      <div class="card scam-card Aswan" style="display: none;">
+        <div class="scam-head">
+          <span class="icon-bubble scam-icon"><svg width="20" height="20"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66
+            8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2
+            6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1
+            1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+          <p class="card-title">Camel photo fee</p>
+        </div>
+        <p class="muted">You are asked to sit on a camel for a photo, then asked to pay.</p>
+        <p><strong>How to avoid:</strong> Agree the price before you touch the camel.</p>
+        <p class="more-text hidden">The owner may only help you get down after you pay.
+          Agree the price, including getting down, first.</p>
+        <button class="more-btn">Show more</button>
+      </div>
+    </div>
+    <!-- Use case 2 -->
+    <h2 class="section-title">Report a scam</h2>
+    <section class="card">
+      <div>
+        <label for="report-city">City</label>
+        <select id="report-city">
+          <option value="">Choose a city</option>
+          <option>Cairo</option>
+          <option>Luxor</option>
+          <option>Aswan</option>
+        </select>
+        <p class="error-text" id="city-error" style="display: none;">Please fill in all
+          fields</p>
+      </div>
+      <div>
+        <label for="scam-type">Scam type</label>
+        <select id="scam-type">
+          <option value="">Choose a type</option>
+          <option>Taxi overcharge</option>
+          <option>Fake tour guide</option>
+          <option>Souvenir price inflation</option>
+          <option>Tour boat scam</option>
+          <option>Other</option>
+        </select>
+        <p class="error-text" id="type-error" style="display: none;">Please fill in all
+          fields</p>
+      </div>
+      <div>
+        <label for="description">What happened?</label>
+        <textarea id="description"
+          placeholder="Describe what happened (at least 20 characters)"></textarea>
+        <p class="error-text" id="description-error" style="display: none;"></p>
+      </div>
+      <button class="btn full" id="submit-btn">Submit report</button>
+      <div class="result success" id="success" style="display: none;">
+        <h3>Report received</h3>
+        <p>Thank you, your report has been received</p>
+      </div>
+    </section>
     <p class="owner-tag">Designed and built by Omar Mawas &middot; 19008492</p>
   </main>
-
-  <!-- Shared bottom navigation: add class="active" to the current page's link -->
   <nav class="nav">
-    <a href="../index.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Home</a>
-    <a href="../pages/fair-price.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span>Prices</a>
-    <a href="../pages/currency.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>Convert</a>
-    <a href="../pages/day-planner.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>Planner</a>
-    <a href="../pages/more.html" class="active"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>More</a>
+    <a href="../index.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1
+      1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1
+      2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0
+      1-2-2z"/></svg></span>Home</a>
+    <a href="../pages/fair-price.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586
+      2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426
+      2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0
+      0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span>Prices</a>
+    <a href="../pages/currency.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4
+      4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20
+      17H4"/></svg></span>Convert</a>
+    <a href="../pages/day-planner.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12"
+      cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41
+      1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20
+      12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41
+      1.41"/></svg></span>Planner</a>
+    <a href="../pages/more.html" class="active"><span class="pill"><svg width="22"
+      height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7"
+      height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect
+      width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14"
+      rx="1"/></svg></span>More</a>
   </nav>
-
   <script src="../js/scam-alerts.js"></script>
 </body>
 </html>

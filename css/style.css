@@ -286,3 +286,12 @@ input.invalid { border-color: var(--error); }
 .quick-row:last-child { border-bottom: none; }
 .quick-row span:first-child { color: var(--text-muted); }
 .quick-row span:last-child { font-weight: 600; }
+
+.scam-head { display: flex; align-items: center; gap: 10px; }
+.scam-icon {
+width: 36px; height: 36px; background: var(--error-light); color: var(--error);
+}
+.more-btn {
+background: none; border: none; padding: 0; font: inherit;
+font-weight: 600; color: var(--primary); cursor: pointer; text-align: left;
+}
