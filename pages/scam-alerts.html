@@ -25,18 +25,12 @@
       <p class="muted">Know the common tricks before they happen to you.</p>
     </div>
 
-    <!-- =====================================================
-         F6 Scam Alerts. Built by Omar Mawas (19008492)
-         Build your feature here, following your Figma screens
-         and your acceptance criteria from PD1.
-         Use the shared classes from css/style.css:
-         card, btn, pills, pill-btn, result, note, error-text, row ...
-         ===================================================== -->
+
 <section class="card">
   <p class="card-title">Scam Alerts</p>
 
   <label>City</label>
-  <select id="citySelect" class="pill-btn">
+  <select id="citySelect" onchange="changeCity()">
     <option>Cairo</option>
     <option>Luxor</option>
     <option>Aswan</option>
@@ -49,20 +43,24 @@
   <p class="card-title">Report a Scam</p>
 
   <label>City</label>
-  <select id="reportCity" class="pill-btn">
+  <select id="reportCity">
     <option value="">Select City</option>
     <option>Cairo</option>
     <option>Luxor</option>
     <option>Aswan</option>
   </select>
 
+  <p id="cityError" class="error-text hidden"></p>
+
   <label>Scam Type</label>
-  <select id="scamType" class="pill-btn">
+  <select id="scamType">
     <option value="">Select Scam Type</option>
     <option>Taxi Meter Scam</option>
     <option>Fake Tour Guide</option>
     <option>Souvenir Price Inflation</option>
   </select>
+
+  <p id="typeError" class="error-text hidden"></p>
 
   <label>Description</label>
   <textarea
@@ -71,10 +69,11 @@
     placeholder="Describe what happened..."
   ></textarea>
 
-  <p id="errorMessage" class="error-text"></p>
-  <p id="successMessage" class="note"></p>
+<p id="descriptionError" class="error-text hidden"></p>
 
-  <button id="submitReport" class="btn">
+  <p id="successMessage" class="result success hidden"></p>
+
+  <button id="submitReport" class="btn full" onclick="submitReport()">
     Submit Report
   </button>
 </section>
