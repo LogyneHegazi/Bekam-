@@ -27,15 +27,27 @@
 
     <!-- =====================================================
          F5 Phrasebook. Built by Yahya Rami (19002442)
-         Build your feature here, following your Figma screens
-         and your acceptance criteria from PD1.
-         Use the shared classes from css/style.css:
-         card, btn, pills, pill-btn, result, note, error-text, row ...
          ===================================================== -->
     <section class="card">
-      <p class="card-title">Coming soon</p>
-      <p class="muted">Yahya Rami is building this page.</p>
+      <label for="phrase-search">Search phrases</label>
+      <input type="search" id="phrase-search" placeholder="Search phrases, e.g. how much" autocomplete="off">
+
+      <div class="pills" id="phrase-filters" role="group" aria-label="Filter by situation">
+        <button type="button" class="pill-btn active" data-category="All">All</button>
+        <button type="button" class="pill-btn" data-category="Taxi">Taxi</button>
+        <button type="button" class="pill-btn" data-category="Shopping">Shopping</button>
+        <button type="button" class="pill-btn" data-category="Food">Food</button>
+        <button type="button" class="pill-btn" data-category="Emergency">Emergency</button>
+      </div>
+
+      <p class="caption" id="phrase-count" aria-live="polite"></p>
     </section>
+
+    <div class="list" id="phrase-list"></div>
+
+    <div class="note info hidden" id="phrase-empty">
+      <span>No phrases found, try another word.</span>
+    </div>
 
     <p class="owner-tag">Designed and built by Yahya Rami &middot; 19002442</p>
   </main>
