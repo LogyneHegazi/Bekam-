@@ -6,16 +6,22 @@
   <title>Phrasebook | Bekam?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-  <!-- Shared header: same on every page, only the title changes -->
   <header class="header">
-    <button class="icon-btn" onclick="history.back()" aria-label="Go back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="icon-btn" onclick="history.back()" aria-label="Go back"><svg width="22"
+      height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6
+      6-6"/></svg></button>
     <span class="header-title">Phrasebook</span>
-    <a class="icon-btn" href="../pages/more.html" aria-label="All tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></a>
+    <a class="icon-btn" href="../pages/more.html" aria-label="All tools"><svg width="22"
+      height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4
+      6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></a>
   </header>
 
   <main class="container">
@@ -25,40 +31,214 @@
       <p class="muted">Useful Arabic phrases for taxis, shops and emergencies.</p>
     </div>
 
-    <!-- =====================================================
-         F5 Phrasebook. Built by Yahya Rami (19002442)
-         ===================================================== -->
-    <section class="card">
-      <label for="phrase-search">Search phrases</label>
-      <input type="search" id="phrase-search" placeholder="Search phrases, e.g. how much" autocomplete="off">
-
-      <div class="pills" id="phrase-filters" role="group" aria-label="Filter by situation">
-        <button type="button" class="pill-btn active" data-category="All">All</button>
-        <button type="button" class="pill-btn" data-category="Taxi">Taxi</button>
-        <button type="button" class="pill-btn" data-category="Shopping">Shopping</button>
-        <button type="button" class="pill-btn" data-category="Food">Food</button>
-        <button type="button" class="pill-btn" data-category="Emergency">Emergency</button>
-      </div>
-
-      <p class="caption" id="phrase-count" aria-live="polite"></p>
-    </section>
-
-    <div class="list" id="phrase-list"></div>
-
-    <div class="note info hidden" id="phrase-empty">
-      <span>No phrases found, try another word.</span>
+    <!-- Use case 1 -->
+    <div class="pills">
+      <button class="pill-btn active">All</button>
+      <button class="pill-btn">Taxi</button>
+      <button class="pill-btn">Shopping</button>
+      <button class="pill-btn">Food</button>
+      <button class="pill-btn">Emergency</button>
     </div>
+
+    <!-- Use case 2 -->
+    <input type="text" id="search" placeholder="Search phrases, e.g. how much">
+
+    <p class="caption">Tap a phrase to see a usage tip.</p>
+
+    <div class="list">
+      <div class="card phrase-card">
+        <p class="card-title">Please use the meter</p>
+        <p class="phrase-arabic" dir="rtl">من فضلك شغّل العداد</p>
+        <p class="phrase-pron">min fadlak shaghghal el-addad</p>
+        <p class="note info phrase-tip hidden">Tip: Say this before you get in. If the
+          driver refuses, wave him on and take another taxi.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">How much to Giza?</p>
+        <p class="phrase-arabic" dir="rtl">بكام للجيزة؟</p>
+        <p class="phrase-pron">bikam lil-Giza?</p>
+        <p class="note info phrase-tip hidden">Tip: Ask the price first and compare it with
+          Bekam&#x27;s fair price. Agree on it before the car moves.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Take me to ... please</p>
+        <p class="phrase-arabic" dir="rtl">وديني ... لو سمحت</p>
+        <p class="phrase-pron">waddini ... law samaht</p>
+        <p class="note info phrase-tip hidden">Tip: Say the place name where the dots are,
+          for example your hotel. Agree on the price first.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Stop here, please</p>
+        <p class="phrase-arabic" dir="rtl">وقّف هنا لو سمحت</p>
+        <p class="phrase-pron">wa22if hena law samaht</p>
+        <p class="note info phrase-tip hidden">Tip: Use it when you see your hotel or
+          street. &#x27;Law samaht&#x27; is a polite &#x27;please&#x27;.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Turn right / Turn left</p>
+        <p class="phrase-arabic" dir="rtl">يمين / شمال</p>
+        <p class="phrase-pron">yameen / shimal</p>
+        <p class="note info phrase-tip hidden">Tip: Short words are enough. Point with your
+          hand at the same time.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Go straight</p>
+        <p class="phrase-arabic" dir="rtl">على طول</p>
+        <p class="phrase-pron">ala tool</p>
+        <p class="note info phrase-tip hidden">Tip: Tells the driver to keep going without
+          turning.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">How much is this?</p>
+        <p class="phrase-arabic" dir="rtl">بكام ده؟</p>
+        <p class="phrase-pron">bekam da?</p>
+        <p class="note info phrase-tip hidden">Tip: Ask before you pick anything up in a
+          shop.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">That&#x27;s too expensive</p>
+        <p class="phrase-arabic" dir="rtl">غالي أوي</p>
+        <p class="phrase-pron">ghaali awi</p>
+        <p class="note info phrase-tip hidden">Tip: Say it with a smile, then offer a lower
+          price. Bargaining is normal and friendly.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Can you give me a discount?</p>
+        <p class="phrase-arabic" dir="rtl">ممكن خصم؟</p>
+        <p class="phrase-pron">momken khasm?</p>
+        <p class="note info phrase-tip hidden">Tip: Works well when you buy more than one
+          item from the same shop.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">No, thank you</p>
+        <p class="phrase-arabic" dir="rtl">لا شكراً</p>
+        <p class="phrase-pron">la shukran</p>
+        <p class="note info phrase-tip hidden">Tip: Say it calmly and keep walking when a
+          seller calls you to his shop.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">I&#x27;m just looking</p>
+        <p class="phrase-arabic" dir="rtl">أنا بتفرج بس</p>
+        <p class="phrase-pron">ana batfarrag bas</p>
+        <p class="note info phrase-tip hidden">Tip: Stops the seller from pushing you to
+          buy.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Where is the bathroom?</p>
+        <p class="phrase-arabic" dir="rtl">فين الحمام؟</p>
+        <p class="phrase-pron">fein el-hammam?</p>
+        <p class="note info phrase-tip hidden">Tip: Restaurants and cafés usually let
+          customers use it. Ask the waiter.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">The menu, please</p>
+        <p class="phrase-arabic" dir="rtl">المنيو لو سمحت</p>
+        <p class="phrase-pron">el-menu law samaht</p>
+        <p class="note info phrase-tip hidden">Tip: Ask for the menu so you can see the
+          prices before you order.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">How much is the bill?</p>
+        <p class="phrase-arabic" dir="rtl">الحساب لو سمحت</p>
+        <p class="phrase-pron">el-hesab law samaht</p>
+        <p class="note info phrase-tip hidden">Tip: Literally &#x27;the bill, please&#x27;.
+          Check the total before you pay.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Water, please</p>
+        <p class="phrase-arabic" dir="rtl">مية لو سمحت</p>
+        <p class="phrase-pron">mayya law samaht</p>
+        <p class="note info phrase-tip hidden">Tip: Ask for bottled water (mayya
+          me&#x27;abba&#x27;a) and check that it is sealed.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Without meat</p>
+        <p class="phrase-arabic" dir="rtl">من غير لحمة</p>
+        <p class="phrase-pron">min gheir lahma</p>
+        <p class="note info phrase-tip hidden">Tip: Useful if you are vegetarian. Koshari
+          and falafel are good options.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">It&#x27;s delicious</p>
+        <p class="phrase-arabic" dir="rtl">تحفة</p>
+        <p class="phrase-pron">tohfa</p>
+        <p class="note info phrase-tip hidden">Tip: A friendly compliment to the cook. It
+          literally means &#x27;a masterpiece&#x27;.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Help!</p>
+        <p class="phrase-arabic" dir="rtl">الحقوني!</p>
+        <p class="phrase-pron">el-ha2ooni!</p>
+        <p class="note info phrase-tip hidden">Tip: Shout it loudly. People around you will
+          come to help.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Call the police</p>
+        <p class="phrase-arabic" dir="rtl">اتصل بالشرطة</p>
+        <p class="phrase-pron">ettasel bil-shurta</p>
+        <p class="note info phrase-tip hidden">Tip: The police emergency number in Egypt is
+          122. The tourist police number is 126.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">I need a doctor</p>
+        <p class="phrase-arabic" dir="rtl">محتاج دكتور</p>
+        <p class="phrase-pron">mehtag doktor</p>
+        <p class="note info phrase-tip hidden">Tip: Women say &#x27;mehtaga doktor&#x27;.
+          The ambulance number in Egypt is 123.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">I am lost</p>
+        <p class="phrase-arabic" dir="rtl">أنا تهت</p>
+        <p class="phrase-pron">ana teht</p>
+        <p class="note info phrase-tip hidden">Tip: Show your hotel name on your phone while
+          you say it.</p>
+      </div>
+      <div class="card phrase-card">
+        <p class="card-title">Leave me alone</p>
+        <p class="phrase-arabic" dir="rtl">سيبني في حالي</p>
+        <p class="phrase-pron">sibni fi hali</p>
+        <p class="note info phrase-tip hidden">Tip: Say it firmly if someone keeps following
+          you, then walk into a shop or toward other people.</p>
+      </div>
+    </div>
+
+    <p class="muted" id="no-phrases" style="display: none;">No phrases found, try another
+      word</p>
 
     <p class="owner-tag">Designed and built by Yahya Rami &middot; 19002442</p>
   </main>
 
-  <!-- Shared bottom navigation: add class="active" to the current page's link -->
   <nav class="nav">
-    <a href="../index.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Home</a>
-    <a href="../pages/fair-price.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span>Prices</a>
-    <a href="../pages/currency.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>Convert</a>
-    <a href="../pages/day-planner.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>Planner</a>
-    <a href="../pages/more.html" class="active"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>More</a>
+    <a href="../index.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1
+      1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1
+      2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0
+      1-2-2z"/></svg></span>Home</a>
+    <a href="../pages/fair-price.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586
+      2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426
+      2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0
+      0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span>Prices</a>
+    <a href="../pages/currency.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4
+      4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20
+      17H4"/></svg></span>Convert</a>
+    <a href="../pages/day-planner.html"><span class="pill"><svg width="22" height="22"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12"
+      cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41
+      1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20
+      12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41
+      1.41"/></svg></span>Planner</a>
+    <a href="../pages/more.html" class="active"><span class="pill"><svg width="22"
+      height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7"
+      height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect
+      width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14"
+      rx="1"/></svg></span>More</a>
   </nav>
 
   <script src="../js/phrasebook.js"></script>
