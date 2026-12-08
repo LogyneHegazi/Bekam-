@@ -295,3 +295,9 @@ width: 36px; height: 36px; background: var(--error-light); color: var(--error);
 background: none; border: none; padding: 0; font: inherit;
 font-weight: 600; color: var(--primary); cursor: pointer; text-align: left;
 }
+/* =========================================================
+   F5 phrasebook — Yahya Ramy (19002442)
+   ========================================================= */
+.phrase-card { gap: 6px; cursor: pointer; }
+.phrase-arabic { font-size: 22px; text-align: left; }
+.phrase-pron { font-size: 12px; color: var(--primary); }
