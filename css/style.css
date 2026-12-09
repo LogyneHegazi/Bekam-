@@ -301,3 +301,20 @@ font-weight: 600; color: var(--primary); cursor: pointer; text-align: left;
 .phrase-card { gap: 6px; cursor: pointer; }
 .phrase-arabic { font-size: 22px; text-align: left; }
 .phrase-pron { font-size: 12px; color: var(--primary); }
+/* =========================================================
+   F3 Day Planner — Adam Tamer (19001108)
+   ========================================================= */
+.weather-hero {
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.weather-icon { flex-shrink: 0; display: grid; place-items: center; }
+.weather-info { display: flex; flex-direction: column; gap: 4px; }
+.weather-city { font-size: 13px; opacity: 0.9; }
+.weather-temp { font-size: 36px; font-weight: 700; line-height: 1.1; }
+.weather-desc { font-size: 13px; opacity: 0.9; margin-bottom: 4px; }
