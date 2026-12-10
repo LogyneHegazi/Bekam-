@@ -5,47 +5,49 @@ const services = [
   { name: "Hotel cleaner", type: "fixed", low: 20, high: 50, text: "EGP 20–50 per day" }
 ];
 
-const serviceDropdown = document.getElementById("service");
+const serviceSelect = document.querySelector("#service");
+const usualTip = document.querySelector("#usual-tip");
+const billInput = document.querySelector("#bill");
+const peopleInput = document.querySelector("#people");
+const calculateBtn = document.querySelector("#calculate-btn");
+const errorText = document.querySelector("#error");
+const resultBox = document.querySelector("#result");
+const tipText = document.querySelector("#tip-text");
+const totalText = document.querySelector("#total-text");
+const shareText = document.querySelector("#share-text");
 
-for (let i = 0; i < services.length; i++) {
-  serviceDropdown.innerHTML += "<option value='" + i + "'>" + services[i].name + "</option>";
-}
-
-const guide = document.getElementById("guide");
-
-services.forEach(s => {
-  guide.innerHTML += "<p><strong>" + s.name + ":</strong> " + s.text + "</p>";
+// Use case 1
+serviceSelect.addEventListener("input", function () {
+  const service = services[serviceSelect.value];
+  usualTip.textContent = "Usual tip: " + service.text;
+  resultBox.style.display = "none";
 });
 
-function showUsualTip() {
-  const service = services[serviceDropdown.value];
-  document.getElementById("usual-tip").textContent = "Usual tip: " + service.text;
-  document.getElementById("result").className = "result success hidden";
-}
+calculateBtn.addEventListener("click", function () {
+  const service = services[serviceSelect.value];
+  const bill = Number(billInput.value);
+  const people = Number(peopleInput.value);
 
-function calculate() {
-  const service = services[serviceDropdown.value];
-  const bill = Number(document.getElementById("bill").value);
-  const people = Number(document.getElementById("people").value);
-
-  const errorText = document.getElementById("error");
-  const resultBox = document.getElementById("result");
+  resultBox.style.display = "none";
+  errorText.style.display = "block";
 
   if (bill <= 0) {
     errorText.textContent = "Enter a bill above 0";
-    errorText.className = "error-text";
-    resultBox.className = "result success hidden";
     return;
   }
 
-  if (people < 1 || people > 20) {
+  // Use case 2
+  if (people < 1) {
     errorText.textContent = "Enter between 1 and 20 people";
-    errorText.className = "error-text";
-    resultBox.className = "result success hidden";
     return;
   }
 
-  errorText.className = "error-text hidden";
+  if (people > 20) {
+    errorText.textContent = "Enter between 1 and 20 people";
+    return;
+  }
+
+  errorText.style.display = "none";
 
   let tipLow = service.low;
   let tipHigh = service.high;
@@ -57,15 +59,11 @@ function calculate() {
 
   const totalLow = bill + tipLow;
   const totalHigh = bill + tipHigh;
-
   const shareLow = Math.round(totalLow / people / 5) * 5;
   const shareHigh = Math.round(totalHigh / people / 5) * 5;
 
-  document.getElementById("tip-text").textContent = "EGP " + tipLow + " – " + tipHigh;
-  document.getElementById("total-text").textContent = "EGP " + totalLow + " – " + totalHigh;
-  document.getElementById("share-text").textContent = "EGP " + shareLow + " – " + shareHigh;
-
-  resultBox.className = "result success";
-}
-
-showUsualTip();
+  tipText.textContent = "EGP " + tipLow + " – " + tipHigh;
+  totalText.textContent = "EGP " + totalLow + " – " + totalHigh;
+  shareText.textContent = "EGP " + shareLow + " – " + shareHigh;
+  resultBox.style.display = "block";
+});
