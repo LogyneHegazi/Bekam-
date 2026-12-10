@@ -1,170 +1,124 @@
-// F2 Currency Converter
-// Written by Essam Mostafa (13004743)
-// All JavaScript for this page goes here.
+const amountInput = document.querySelector("#amount");
+const fromSelect = document.querySelector("#from");
+const toSelect = document.querySelector("#to");
+const swapBtn = document.querySelector("#swap-btn");
+const convertBtn = document.querySelector("#convert-btn");
+const errorText = document.querySelector("#error");
+const resultBox = document.querySelector("#result");
+const resultLine = document.querySelector("#result-line");
+const rateLine = document.querySelector("#rate-line");
+const quickFrom = document.querySelectorAll(".quick-from");
+const quickTo = document.querySelectorAll(".quick-to");
+const statusText = document.querySelector("#status");
 
-const API_URL = "https://open.er-api.com/v6/latest/USD";
-
-// Currencies a visitor is most likely to want, plus the Gulf ones tourists use in Egypt
-const CURRENCIES = [
-  "EGP", "USD", "EUR", "GBP", "SAR", "AED", "KWD", "QAR", "BHD", "OMR",
-  "JOD", "CHF", "JPY", "CNY", "INR", "CAD", "AUD", "SEK", "NOK", "DKK",
-  "PLN", "CZK", "TRY", "BRL", "ZAR", "RUB", "MAD", "TND"
-];
-
-const QUICK_AMOUNTS = [50, 100, 500, 1000];
+const quickAmounts = [50, 100, 500, 1000];
 
 let rates = null;
-let updatedLabel = "";
+let lastUpdated = "";
 
-const fromSelect = document.getElementById("from");
-const toSelect = document.getElementById("to");
-const amountInput = document.getElementById("amount");
-const errorText = document.getElementById("error");
-const resultBox = document.getElementById("result");
-const resultLine = document.getElementById("result-line");
-const rateLine = document.getElementById("rate-line");
-const quickList = document.getElementById("quick-list");
-
-// ---------- Set up the two dropdowns ----------
-function fillSelects() {
-  CURRENCIES.forEach(function (code) {
-    fromSelect.innerHTML += "<option value='" + code + "'>" + code + "</option>";
-    toSelect.innerHTML += "<option value='" + code + "'>" + code + "</option>";
-  });
-
-  fromSelect.value = "EGP";
-  toSelect.value = "USD";
-}
-
-// ---------- Load the live rates once ----------
 async function loadRates() {
-  try {
-    const response = await fetch(API_URL);
+    const response = await fetch("https://open.er-api.com/v6/latest/USD");
     const data = await response.json();
 
-    if (data.result !== "success" || !data.rates) {
-      throw new Error("No rates");
+    if (data.result === "success") {
+        rates = data.rates;
+        lastUpdated = data.time_last_update_utc;
+
+        statusText.textContent =
+            "Live rates from open.er-api.com · Last updated: " + lastUpdated;
+
+        updateQuick();
+    }
+}
+
+function showError(message) {
+    errorText.textContent = message;
+    errorText.style.display = "block";
+    resultBox.style.display = "none";
+}
+
+// Use case 1
+function convert() {
+    const amount = Number(amountInput.value);
+    const from = fromSelect.value;
+    const to = toSelect.value;
+
+    if (rates === null) {
+        showError("Rates unavailable, please try again later");
+        statusText.textContent = "Rates unavailable, please try again later";
+        return;
     }
 
-    rates = data.rates;
-    updatedLabel = "Updated " + formatUpdated(data.time_last_update_utc);
-    updateQuick();
-  } catch (error) {
-    showError("Live rates are not available right now. Check your connection and reload the page.");
-  }
+    if (amount <= 0) {
+        showError("Enter an amount above 0");
+        return;
+    }
+
+    if (from === to) {
+        showError("Choose two different currencies");
+        return;
+    }
+
+    const rate = rates[to] / rates[from];
+    const converted = amount * rate;
+
+    errorText.style.display = "none";
+
+    resultLine.textContent =
+        amount + " " + from + " = " + converted.toFixed(2) + " " + to;
+
+    rateLine.textContent =
+        "Rate used: 1 " + from + " = " + rate.toFixed(4) + " " + to +
+        " · Last updated: " + lastUpdated;
+
+    resultBox.style.display = "block";
 }
 
-function formatUpdated(raw) {
-  const date = new Date(raw);
-  if (isNaN(date.getTime())) {
-    return "just now";
-  }
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " +
-    date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-}
-
-// ---------- The maths ----------
-// The API gives every rate against 1 USD, so cross rate = rates[to] / rates[from]
-function convertAmount(amount, from, to) {
-  return amount * (rates[to] / rates[from]);
-}
-
-function formatMoney(value) {
-  if (value === 0) {
-    return "0";
-  }
-  if (value < 0.01) {
-    return value.toFixed(4);
-  }
-  const rounded = Math.round(value * 100) / 100;
-  return rounded.toLocaleString("en-US", { maximumFractionDigits: 2 });
-}
-
-function formatAmount(value) {
-  return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
-}
-
-// ---------- Use case 1: convert ----------
-function convert() {
-  const amount = Number(amountInput.value);
-  const from = fromSelect.value;
-  const to = toSelect.value;
-
-  if (!rates) {
-    showError("Live rates are still loading. Try again in a second.");
-    return;
-  }
-
-  if (!amount || amount <= 0) {
-    showError("Please enter an amount above 0");
-    resultBox.className = "result hidden";
-    return;
-  }
-
-  hideError();
-
-  const converted = convertAmount(amount, from, to);
-  const rate = rates[to] / rates[from];
-
-  resultLine.textContent = formatAmount(amount) + " " + from + " = " + formatMoney(converted) + " " + to;
-  rateLine.textContent = "Rate used: 1 " + from + " = " + rate.toFixed(4) + " " + to + " · " + updatedLabel;
-  resultBox.className = "result live";
-}
-
-function swapCurrencies() {
-  const from = fromSelect.value;
-  fromSelect.value = toSelect.value;
-  toSelect.value = from;
-
-  updateQuick();
-
-  // If a result is on screen, flip it too so the page never shows a stale answer
-  if (!resultBox.classList.contains("hidden")) {
-    convert();
-  }
-}
-
-// ---------- Use case 2: quick amounts ----------
 function updateQuick() {
-  if (!rates) {
-    quickList.innerHTML = "<p class='muted'>Loading live rates…</p>";
-    return;
-  }
+    const from = fromSelect.value;
+    const to = toSelect.value;
 
-  const from = fromSelect.value;
-  const to = toSelect.value;
+    for (let i = 0; i < quickAmounts.length; i++) {
+        quickFrom[i].textContent = quickAmounts[i] + " " + from;
 
-  quickList.innerHTML = "";
+        if (rates === null) {
+            quickTo[i].textContent = "…";
+        } else if (from === to) {
+            quickTo[i].textContent = "…";
+        } else {
+            const converted =
+                quickAmounts[i] * rates[to] / rates[from];
 
-  QUICK_AMOUNTS.forEach(function (amount) {
-    const converted = convertAmount(amount, from, to);
-
-    quickList.innerHTML +=
-      "<div class='quick-row'>" +
-        "<span>" + formatAmount(amount) + " " + from + "</span>" +
-        "<span>" + formatMoney(converted) + " " + to + "</span>" +
-      "</div>";
-  });
+            quickTo[i].textContent = converted.toFixed(2) + " " + to;
+        }
+    }
 }
 
-// ---------- Small helpers ----------
-function showError(message) {
-  errorText.textContent = message;
-  errorText.className = "error-text";
-}
-
-function hideError() {
-  errorText.className = "error-text hidden";
-}
-
-// Pressing Enter in the amount field converts, like the Convert button
-amountInput.addEventListener("keydown", function (event) {
-  if (event.key === "Enter") {
+convertBtn.addEventListener("click", function () {
     convert();
-  }
 });
 
-// ---------- Start ----------
-fillSelects();
+fromSelect.addEventListener("input", function () {
+    updateQuick();
+});
+
+toSelect.addEventListener("input", function () {
+    updateQuick();
+});
+
+// Use case 2
+swapBtn.addEventListener("click", function () {
+    const from = fromSelect.value;
+
+    fromSelect.value = toSelect.value;
+    toSelect.value = from;
+
+    updateQuick();
+
+    if (resultBox.style.display === "block") {
+        convert();
+    }
+});
+
 updateQuick();
 loadRates();

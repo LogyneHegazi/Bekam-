@@ -4,83 +4,301 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Currency Converter | Bekam?</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
 
-  <!-- Shared header: same on every page, only the title changes -->
+<body>
   <header class="header">
-    <button class="icon-btn" onclick="history.back()" aria-label="Go back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="icon-btn" onclick="history.back()" aria-label="Go back">
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m15 18-6-6 6-6"/>
+      </svg>
+    </button>
+
     <span class="header-title">Currency Converter</span>
-    <a class="icon-btn" href="../pages/more.html" aria-label="All tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></a>
+
+    <a class="icon-btn" href="../pages/more.html" aria-label="All tools">
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 6h16"/>
+        <path d="M4 12h16"/>
+        <path d="M4 18h16"/>
+      </svg>
+    </a>
   </header>
 
   <main class="container">
     <div class="intro">
-      <p class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Currency Converter</p>
+      <p class="breadcrumb">
+        <a href="../index.html">Home</a> &rsaquo; Currency Converter
+      </p>
+
       <h1 class="page-title">Currency Converter</h1>
-      <p class="muted">See what you&rsquo;re really paying, in your own money.</p>
+
+      <p class="muted">
+        See what you&rsquo;re really paying, in your own money.
+      </p>
     </div>
 
-    <!-- =====================================================
-         F2 Currency Converter. Built by Essam Mostafa (13004743)
-         ===================================================== -->
-
-    <!-- Use case 1: convert an amount with the live rate -->
+    <!-- Use case 1 -->
     <section class="card">
       <div>
         <label for="amount">Amount</label>
-        <input type="number" id="amount" placeholder="e.g. 500" inputmode="decimal" min="0" step="any">
+        <input type="number" id="amount" placeholder="e.g. 500">
       </div>
 
       <div class="conv-row">
         <div>
           <label for="from">From</label>
-          <select id="from" onchange="updateQuick()"></select>
+
+          <select id="from">
+            <option selected>EGP</option>
+            <option>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+            <option>SAR</option>
+            <option>AED</option>
+            <option>KWD</option>
+            <option>QAR</option>
+            <option>CHF</option>
+            <option>JPY</option>
+            <option>CNY</option>
+            <option>INR</option>
+            <option>CAD</option>
+            <option>AUD</option>
+            <option>TRY</option>
+          </select>
         </div>
-        <button class="swap-btn" type="button" onclick="swapCurrencies()" aria-label="Swap currencies">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+
+        <!-- Use case 2 -->
+        <button
+          class="swap-btn"
+          id="swap-btn"
+          aria-label="Swap currencies"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 3 4 7l4 4"/>
+            <path d="M4 7h16"/>
+            <path d="m16 21 4-4-4-4"/>
+            <path d="M20 17H4"/>
+          </svg>
         </button>
+
         <div>
           <label for="to">To</label>
-          <select id="to" onchange="updateQuick()"></select>
+
+          <select id="to">
+            <option>EGP</option>
+            <option selected>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+            <option>SAR</option>
+            <option>AED</option>
+            <option>KWD</option>
+            <option>QAR</option>
+            <option>CHF</option>
+            <option>JPY</option>
+            <option>CNY</option>
+            <option>INR</option>
+            <option>CAD</option>
+            <option>AUD</option>
+            <option>TRY</option>
+          </select>
         </div>
       </div>
 
-      <button class="btn full" onclick="convert()">Convert</button>
+      <button class="btn full" id="convert-btn">Convert</button>
 
-      <p class="error-text hidden" id="error">Please enter an amount above 0</p>
+      <p class="error-text" id="error" style="display: none;"></p>
 
-      <div class="result hidden" id="result">
+      <div class="result live" id="result" style="display: none;">
         <div class="result-head">
-          <span class="caption">You pay</span>
+          <span class="caption">Result</span>
           <span class="live-badge">Live rate</span>
         </div>
+
         <h3 id="result-line"></h3>
         <p class="caption" id="rate-line"></p>
       </div>
     </section>
 
-    <!-- Use case 2: quick amounts, same direction -->
     <h2 class="section-title">Quick amounts</h2>
 
     <section class="card quick-card">
-      <div id="quick-list"></div>
+      <div class="quick-row">
+        <span class="quick-from">50 EGP</span>
+        <span class="quick-to">…</span>
+      </div>
+
+      <div class="quick-row">
+        <span class="quick-from">100 EGP</span>
+        <span class="quick-to">…</span>
+      </div>
+
+      <div class="quick-row">
+        <span class="quick-from">500 EGP</span>
+        <span class="quick-to">…</span>
+      </div>
+
+      <div class="quick-row">
+        <span class="quick-from">1000 EGP</span>
+        <span class="quick-to">…</span>
+      </div>
     </section>
 
-    <p class="owner-tag">Designed and built by Essam Mostafa &middot; 13004743</p>
+    <p class="caption" id="status">Loading live rates…</p>
+
+    <p class="owner-tag">
+      Designed and built by Essam Mostafa &middot; 13004743
+    </p>
   </main>
 
-  <!-- Shared bottom navigation: add class="active" to the current page's link -->
   <nav class="nav">
-    <a href="../index.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Home</a>
-    <a href="../pages/fair-price.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span>Prices</a>
-    <a href="../pages/currency.html" class="active"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>Convert</a>
-    <a href="../pages/day-planner.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>Planner</a>
-    <a href="../pages/more.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>More</a>
+    <a href="../index.html">
+      <span class="pill">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+          <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+      </span>
+      Home
+    </a>
+
+    <a href="../pages/fair-price.html">
+      <span class="pill">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
+          <circle cx="7.5" cy="7.5" r="1"/>
+        </svg>
+      </span>
+      Prices
+    </a>
+
+    <a href="../pages/currency.html" class="active">
+      <span class="pill">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 3 4 7l4 4"/>
+          <path d="M4 7h16"/>
+          <path d="m16 21 4-4-4-4"/>
+          <path d="M20 17H4"/>
+        </svg>
+      </span>
+      Convert
+    </a>
+
+    <a href="../pages/day-planner.html">
+      <span class="pill">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/>
+          <path d="M12 20v2"/>
+          <path d="m4.93 4.93 1.41 1.41"/>
+          <path d="m17.66 17.66 1.41 1.41"/>
+          <path d="M2 12h2"/>
+          <path d="M20 12h2"/>
+          <path d="m6.34 17.66-1.41 1.41"/>
+          <path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+      </span>
+      Planner
+    </a>
+
+    <a href="../pages/more.html">
+      <span class="pill">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="7" height="7" x="3" y="3" rx="1"/>
+          <rect width="7" height="7" x="14" y="3" rx="1"/>
+          <rect width="7" height="7" x="14" y="14" rx="1"/>
+          <rect width="7" height="7" x="3" y="14" rx="1"/>
+        </svg>
+      </span>
+      More
+    </a>
   </nav>
 
   <script src="../js/currency.js"></script>
