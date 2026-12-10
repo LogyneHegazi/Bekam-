@@ -318,3 +318,52 @@ font-weight: 600; color: var(--primary); cursor: pointer; text-align: left;
 .weather-city { font-size: 13px; opacity: 0.9; }
 .weather-temp { font-size: 36px; font-weight: 700; line-height: 1.1; }
 .weather-desc { font-size: 13px; opacity: 0.9; margin-bottom: 4px; }
+/* =========================================================
+   F4 Trip Builder: Abdelrahman Kabesh (19002743)
+   ========================================================= */
+
+.site-row {
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.site-row input {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.site-price {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.trip-inputs {
+  display: flex;
+  gap: 12px;
+}
+
+.trip-inputs div {
+  flex: 1;
+}
+
+.trip-total {
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.trip-label {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.trip-egp {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
