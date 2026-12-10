@@ -33,9 +33,31 @@
          card, btn, pills, pill-btn, result, note, error-text, row ...
          ===================================================== -->
     <section class="card">
-      <p class="card-title">Coming soon</p>
-      <p class="muted">Abdelrahman Kabesh is building this page.</p>
-    </section>
+  <h2 class="card-title">Choose your sites</h2>
+  <p class="muted">Sample ticket prices and estimated visit times per person.</p>
+
+  <div id="trip-sites">
+    <label class="row">
+      <input type="checkbox" data-price="700" data-minutes="120">
+      Giza Pyramids — EGP 700 · 2 hours
+    </label>
+
+    <label class="row">
+      <input type="checkbox" data-price="400" data-minutes="90">
+      Egyptian Museum — EGP 400 · 1 hour 30 minutes
+    </label>
+
+    <label class="row">
+      <input type="checkbox" data-price="550" data-minutes="90">
+      Karnak Temple — EGP 550 · 1 hour 30 minutes
+    </label>
+  </div>
+
+  <div class="result" role="status">
+    <p>Total ticket cost: <strong id="trip-cost">EGP 0</strong></p>
+    <p>Total visiting time: <strong id="trip-time">0 min</strong></p>
+  </div>
+</section>
 
     <p class="owner-tag">Designed and built by Abdelrahman Kabesh &middot; 19002743</p>
   </main>
