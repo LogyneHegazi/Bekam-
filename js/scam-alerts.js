@@ -1,6 +1,3 @@
-// F6 Scam Alerts
-// Written by Omar Mawas (19008492)
-// All JavaScript for this page goes here.
 
 const citySelect = document.querySelector("#city");
 const scamsTitle = document.querySelector("#scams-title");

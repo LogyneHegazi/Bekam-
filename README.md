@@ -42,7 +42,7 @@ Tourists don't know local prices, pay in an unfamiliar currency and can't speak 
 | --- | --- |
 | PD1: Concept, user stories & wireframes | Submitted |
 | PD2: Clickable Figma prototype | Submitted |
-| PD3: Website + live JavaScript API | In progress |
+| PD3: Website + live JavaScript API | Submitted |
 
 ## PD3: how we build the website
 
